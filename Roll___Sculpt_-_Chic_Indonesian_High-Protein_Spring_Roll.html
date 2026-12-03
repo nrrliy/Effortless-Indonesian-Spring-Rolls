@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roll & Sculpt | Chic Indonesian High-Protein Spring Rolls</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#071324',
+              900: '#0B1D3A',
+              800: '#132C54',
+              700: '#1E427A',
+            },
+            slateBlue: {
+              500: '#3B6998',
+              400: '#5C8BC0',
+              100: '#EBF3FA',
+              50: '#F5F9FD',
+            },
+            champagne: {
+              500: '#C5A059',
+              100: '#F9F4E8',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slateBlue-50 text-navy-900 font-sans antialiased selection:bg-navy-800 selection:text-white flex flex-col min-h-screen">
+
+  <!-- Skip to Content Link untuk Aksesibilitas Keyboard -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-navy-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">
+    Langsung ke Konten Utama
+  </a>
+
+  <!-- Navigasi Utama -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white border-b border-navy-800 shadow-lg">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navigasi Utama">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none focus:ring-2 focus:ring-slateBlue-400 rounded-xl p-1 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slateBlue-400 to-navy-700 flex items-center justify-center shadow-inner border border-white/20 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-leaf text-white text-lg"></i>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-xl tracking-wide block leading-none text-white">Roll & Sculpt</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-slateBlue-400 font-semibold">Nusantara Lean Kitchen</span>
+          </div>
+        </button>
+
+        <!-- Menu Desktop -->
+        <div class="hidden md:flex items-center space-x-2">
+          <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all bg-navy-800 text-white shadow-sm">
+            1. Kisah & Menu
+          </button>
+          <button onclick="navigateTo('recipe')" id="nav-recipe" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slateBlue-100 hover:bg-navy-800/60 hover:text-white transition-all">
+            2. Dapur & Takaran Resep
+          </button>
+          <button onclick="navigateTo('order')" id="nav-order" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slateBlue-100 hover:bg-navy-800/60 hover:text-white transition-all flex items-center gap-2">
+            3. Pesan & Kalkulator
+            <span id="cart-badge" class="bg-champagne-500 text-navy-950 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+
+        <!-- Tombol Menu Mobile -->
+        <div class="flex md:hidden items-center gap-2">
+          <button onclick="navigateTo('order')" class="relative p-2.5 rounded-xl bg-navy-800 text-white" aria-label="Lihat Keranjang Pesanan">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-badge-mobile" class="absolute -top-1 -right-1 bg-champagne-500 text-navy-950 text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+          </button>
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="p-2.5 rounded-xl bg-navy-800 text-white hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-slateBlue-400" aria-expanded="false" aria-label="Buka Menu Navigasi">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dropdown Mobile -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 border-t border-navy-800 pt-3">
+        <button onclick="navigateTo('home'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium bg-navy-800 text-white block">
+          1. Kisah & Menu (Beranda)
+        </button>
+        <button onclick="navigateTo('recipe'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slateBlue-100 hover:bg-navy-800 block">
+          2. Dapur & Takaran Resep (2–4 Porsi)
+        </button>
+        <button onclick="navigateTo('order'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slateBlue-100 hover:bg-navy-800 block">
+          3. Pesan Menu & Checkout
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main id="main-content" class="flex-grow">
+
+    <!-- HALAMAN 1: HISTORY, WHAT I SELL, & INTERACTIVE SQUARE CARDS -->
+    <section id="page-home" class="page-section block">
+      <div class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-slateBlue-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-champagne-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-slateBlue-400/30 text-slateBlue-100 text-xs font-semibold tracking-wider uppercase">
+                <span class="w-2 h-2 rounded-full bg-champagne-500 animate-pulse"></span>
+                Heritage Recipe • High-Protein Lean Fuel
+              </div>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                Roll & Sculpt: <span class="text-slateBlue-400 italic font-normal">Effortless</span> Indonesian Spring Rolls.
+              </h1>
+              <p class="text-slateBlue-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Bukan sekadar <em>easy spring roll</em> biasa. Kami meracik ulang resep lumpia basah turun-temurun khas Nusantara menjadi sajian <strong>tinggi protein, rendah kalori, dan kaya rempah autentik</strong>—dirancang khusus untuk menemani perjalanan <em>body-sculpting</em> dan gaya hidup aktifmu.
+              </p>
+              <div class="flex flex-wrap gap-4 pt-2">
+                <button onclick="document.getElementById('interactive-showcase').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3.5 rounded-xl bg-white text-navy-900 font-bold text-sm hover:bg-slateBlue-100 transition-all shadow-lg flex items-center gap-2">
+                  <span>Eksplorasi 2 Menu Utama</span>
+                  <i class="fa-solid fa-arrow-down text-xs"></i>
+                </button>
+                <button onclick="navigateTo('order')" class="px-6 py-3.5 rounded-xl bg-navy-800 border border-slateBlue-400/40 text-white font-semibold text-sm hover:bg-navy-700 transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-utensils text-champagne-500"></i>
+                  <span>Pesan Paket Lean Meal</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="bg-navy-800/70 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div>
+                    <p class="text-xs uppercase tracking-widest text-slateBlue-400 font-semibold">Filosofi Nutrisi</p>
+                    <h2 class="font-serif text-2xl font-bold text-white">1 Sesi Makan, Makro Terjaga</h2>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-navy-900 flex items-center justify-center text-champagne-500 border border-white/10">
+                    <i class="fa-solid fa-dumbbell text-xl"></i>
+                  </div>
+                </div>
+                <ul class="space-y-4 text-sm text-slateBlue-100">
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-champagne-500 mt-1"></i>
+                    <span><strong class="text-white">100% Pangan Lokal Indonesia:</strong> Dada ayam segar, daging sapi has dalam pilihan, wortel Brastagi, timun jepang, dan daun kemangi.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-champagne-500 mt-1"></i>
+                    <span><strong class="text-white">Anti-Enek & Kaya Rasa:</strong> Bumbu marinasi rempah Nusantara sangrai membuat makan bersih tetap nikmat.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-champagne-500 mt-1"></i>
+                    <span><strong class="text-white">Bebas Gorengan (Zero Deep-Fry):</strong> Dibalut <em>rice paper</em> lembut bernutrisi tinggi.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History & What We Sell Section -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slateBlue-100">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-slateBlue-500">Cerita & Warisan Dapur Kami</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+                Dari Resep Keluarga ke Meja Latihanmu
+              </h2>
+              <div class="w-16 h-1 bg-navy-900 rounded-full"></div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Berawal dari tradisi keluarga di Indonesia yang selalu menyajikan gulungan sayur segar dan protein berbumbu, <strong>Roll & Sculpt</strong> hadir menjawab kebutuhan pegiat <em>workout</em> akan makanan tinggi protein yang tidak membosankan.
+              </p>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="p-6 rounded-2xl bg-slateBlue-50 border border-slateBlue-100 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h3 class="font-bold text-navy-900 text-lg">Bahan Lokal Mudah Dijangkau</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Bahan baku dari petani dan peternak lokal berkualitas tinggi tanpa pengawet buatan.
+                </p>
+              </div>
+              <div class="p-6 rounded-2xl bg-slateBlue-50 border border-slateBlue-100 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="font-bold text-navy-900 text-lg">Praktis & Ekspresif</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Cocok untuk <em>simple eat-time sessions</em> sebelum atau sesudah sesi latihan fisik.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SQUARE PICTURES: 2 MENU (CHICKEN & BEEF) -->
+      <div id="interactive-showcase" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-slateBlue-500">Pilih Sumber Proteinmu</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Koleksi Eksklusif Spring Roll</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Klik salah satu <strong>kartu menu persegi interaktif</strong> di bawah ini untuk membuka halaman panduan langkah demi langkah dan kalkulator takaran bahan (2–4 porsi).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <!-- MENU 1: CHICKEN SPRING ROLL -->
+          <article class="group bg-white rounded-3xl border-2 border-slateBlue-100 hover:border-navy-800 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col">
+            <button onclick="openRecipeDetail('chicken')" class="relative w-full aspect-square bg-gradient-to-b from-slateBlue-100 to-white p-6 flex flex-col items-center justify-center overflow-hidden focus:outline-none focus:ring-4 focus:ring-navy-800 cursor-pointer text-left" aria-label="Buka resep Chicken Spring Roll">
+              <div class="absolute top-4 left-4 z-10 bg-navy-900/90 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow">
+                34g Protein • 290 kkal
+              </div>
+              <div class="absolute top-4 right-4 z-10 bg-white/90 text-navy-900 px-3 py-1.5 rounded-full text-xs font-bold shadow border border-slateBlue-100 group-hover:bg-navy-900 group-hover:text-white transition-colors">
+                Klik untuk Resep <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </div>
+
+              <!-- Ilustrasi Vektor Kustom SVG Chicken Spring Roll -->
+              <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px] drop-shadow-xl group-hover:scale-105 transition-transform duration-500" role="img" aria-label="Ilustrasi Chicken Spring Roll">
+                <rect x="20" y="20" width="360" height="360" rx="32" fill="#F4F7FB"/>
+                <circle cx="105" cy="95" r="46" fill="#1E427A"/>
+                <circle cx="105" cy="95" r="39" fill="#FFFFFF"/>
+                <circle cx="105" cy="95" r="34" fill="#9E632B"/>
+                <circle cx="215" cy="235" r="130" fill="#B87A42"/>
+                <circle cx="215" cy="235" r="118" fill="#D2945A"/>
+                <g transform="translate(135, 185)">
+                  <rect x="0" y="15" width="58" height="65" rx="16" fill="#E6F4EA" stroke="#81C995" stroke-width="2.5"/>
+                  <ellipse cx="29" cy="18" rx="28" ry="16" fill="#FFFFFF" stroke="#4CAF50" stroke-width="3"/>
+                  <path d="M14 16 Q24 6 34 15 Q28 24 14 16 Z" fill="#F8E5D6" stroke="#D4A373" stroke-width="1.5"/>
+                  <rect x="16" y="21" width="12" height="6" rx="2" fill="#FF7043"/>
+                </g>
+                <g transform="translate(195, 155)">
+                  <rect x="0" y="15" width="58" height="62" rx="16" fill="#E6F4EA" stroke="#81C995" stroke-width="2.5"/>
+                  <ellipse cx="29" cy="18" rx="28" ry="16" fill="#FFFFFF" stroke="#4CAF50" stroke-width="3"/>
+                </g>
+                <g transform="translate(175, 225)">
+                  <rect x="0" y="16" width="64" height="72" rx="18" fill="#DCEDC8" stroke="#66BB6A" stroke-width="3"/>
+                  <ellipse cx="32" cy="18" rx="31" ry="17" fill="#FFFFFF" stroke="#388E3C" stroke-width="3.5"/>
+                  <path d="M15 15 Q28 4 40 15 Q28 24 15 15 Z" fill="#FFF1E6" stroke="#D4A373" stroke-width="1.5"/>
+                </g>
+                <line x1="65" y1="335" x2="345" y2="355" stroke="#D7A86E" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <div class="p-6 sm:p-8 flex-grow flex flex-col justify-between space-y-6 bg-white">
+              <div>
+                <div class="flex items-start justify-between gap-4">
+                  <h3 class="font-serif text-2xl font-bold text-navy-900">Nusantara Lean Chicken Roll</h3>
+                  <span class="font-bold text-lg text-navy-900 bg-slateBlue-50 px-3 py-1 rounded-xl border border-slateBlue-100 shrink-0">
+                    Rp 28.000
+                  </span>
+                </div>
+                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                  Dada ayam fillet rebus rempah serai-jahe yang lembut, dipadukan dengan wortel renyah, timun segar, selada, dan cocolan saus kacang sangrai rendah minyak.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+                <button onclick="openRecipeDetail('chicken')" class="flex-1 px-4 py-3 rounded-xl bg-slateBlue-100 text-navy-900 font-bold text-sm hover:bg-slateBlue-400 hover:text-white transition-colors">
+                  <i class="fa-solid fa-book-open mr-1.5"></i> Cara Buat
+                </button>
+                <button onclick="addToCart('chicken')" class="flex-1 px-4 py-3 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-colors shadow-sm">
+                  <i class="fa-solid fa-plus mr-1.5"></i> Pesan (1 Porsi)
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- MENU 2: BEEF SPRING ROLL -->
+          <article class="group bg-white rounded-3xl border-2 border-slateBlue-100 hover:border-navy-800 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col">
+            <button onclick="openRecipeDetail('beef')" class="relative w-full aspect-square bg-gradient-to-b from-navy-900 to-navy-800 p-6 flex flex-col items-center justify-center overflow-hidden focus:outline-none focus:ring-4 focus:ring-slateBlue-400 cursor-pointer text-left" aria-label="Buka resep Spiced Beef Spring Roll">
+              <div class="absolute top-4 left-4 z-10 bg-champagne-500 text-navy-950 px-3.5 py-1.5 rounded-full text-xs font-bold shadow">
+                38g Protein • 340 kkal
+              </div>
+              <div class="absolute top-4 right-4 z-10 bg-white/15 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-xs font-bold border border-white/20 group-hover:bg-white group-hover:text-navy-900 transition-colors">
+                Klik untuk Resep <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </div>
+
+              <!-- Ilustrasi Vektor Kustom SVG Beef Spring Roll -->
+              <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px] drop-shadow-2xl group-hover:scale-105 transition-transform duration-500" role="img" aria-label="Ilustrasi Beef Spring Roll">
+                <rect x="20" y="20" width="360" height="360" rx="32" fill="#182638"/>
+                <circle cx="155" cy="65" r="36" fill="#E2E8F0"/>
+                <circle cx="155" cy="65" r="29" fill="#991B1B"/>
+                <circle cx="200" cy="235" r="132" fill="#784421"/>
+                <circle cx="200" cy="235" r="120" fill="#9C5A2B"/>
+                <g transform="translate(95, 145) rotate(-18)">
+                  <rect x="0" y="0" width="115" height="48" rx="22" fill="#E2E8F0" fill-opacity="0.88" stroke="#CBD5E1" stroke-width="2"/>
+                  <ellipse cx="108" cy="24" rx="14" ry="22" fill="#4E342E" stroke="#3E2723" stroke-width="2"/>
+                </g>
+                <g transform="translate(225, 165) rotate(12)">
+                  <rect x="0" y="0" width="90" height="46" rx="20" fill="#E2E8F0" fill-opacity="0.9" stroke="#CBD5E1" stroke-width="2"/>
+                  <ellipse cx="12" cy="23" rx="14" ry="21" fill="#4E342E" stroke="#2E7D32" stroke-width="3"/>
+                </g>
+              </svg>
+            </button>
+
+            <div class="p-6 sm:p-8 flex-grow flex flex-col justify-between space-y-6 bg-white">
+              <div>
+                <div class="flex items-start justify-between gap-4">
+                  <h3 class="font-serif text-2xl font-bold text-navy-900">Spiced Lean Beef Roll</h3>
+                  <span class="font-bold text-lg text-navy-900 bg-slateBlue-50 px-3 py-1 rounded-xl border border-slateBlue-100 shrink-0">
+                    Rp 35.000
+                  </span>
+                </div>
+                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                  Daging sapi cincang rendah lemak ditumis kilat dengan bawang putih, lada hitam, paprika merah, dan daun kemangi segar, disajikan bersama saus cabai wijen.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+                <button onclick="openRecipeDetail('beef')" class="flex-1 px-4 py-3 rounded-xl bg-slateBlue-100 text-navy-900 font-bold text-sm hover:bg-slateBlue-400 hover:text-white transition-colors">
+                  <i class="fa-solid fa-book-open mr-1.5"></i> Cara Buat
+                </button>
+                <button onclick="addToCart('beef')" class="flex-1 px-4 py-3 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-colors shadow-sm">
+                  <i class="fa-solid fa-plus mr-1.5"></i> Pesan (1 Porsi)
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: DAPUR & TAKARAN RESEP (2-4 PORSI) -->
+    <section id="page-recipe" class="page-section hidden">
+      <div class="bg-navy-900 text-white py-12 border-b border-navy-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slateBlue-400 hover:text-white mb-4 transition-colors">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda & Kisah Resto
+          </button>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold">Dapur Interaktif: Cara Buat & Takaran Bahan</h1>
+          <p class="text-slateBlue-100 text-sm sm:text-base mt-2 max-w-2xl">
+            Atur jumlah porsi pesananmu (<strong>2 hingga 4 porsi</strong>) untuk melihat penyesuaian takaran bahan lokal secara otomatis.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slateBlue-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 w-full md:w-auto">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block">1. Pilih Varian Spring Roll</label>
+            <div class="inline-flex rounded-2xl bg-slateBlue-50 p-1.5 border border-slateBlue-100 w-full sm:w-auto">
+              <button onclick="setRecipeMenu('chicken')" id="tab-chicken" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-navy-900 text-white shadow">
+                <i class="fa-solid fa-drumstick-bite mr-1.5"></i> Chicken Roll
+              </button>
+              <button onclick="setRecipeMenu('beef')" id="tab-beef" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-navy-900 hover:bg-white">
+                <i class="fa-solid fa-fire-burner mr-1.5"></i> Spiced Beef Roll
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2 w-full md:w-auto">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block">2. Jumlah Porsi (2 – 4 Porsi)</label>
+            <div class="flex items-center gap-3">
+              <button onclick="setPortion(2)" id="portion-btn-2" class="portion-btn flex-1 sm:w-24 py-2.5 px-4 rounded-xl font-bold text-sm border-2 border-navy-900 bg-navy-900 text-white transition-all">
+                2 Porsi
+              </button>
+              <button onclick="setPortion(3)" id="portion-btn-3" class="portion-btn flex-1 sm:w-24 py-2.5 px-4 rounded-xl font-bold text-sm border-2 border-slateBlue-100 bg-white text-navy-900 hover:border-navy-800 transition-all">
+                3 Porsi
+              </button>
+              <button onclick="setPortion(4)" id="portion-btn-4" class="portion-btn flex-1 sm:w-24 py-2.5 px-4 rounded-xl font-bold text-sm border-2 border-slateBlue-100 bg-white text-navy-900 hover:border-navy-800 transition-all">
+                4 Porsi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="recipe-dynamic-container" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slateBlue-100 space-y-6 h-fit">
+            <div class="border-b border-slate-100 pb-4">
+              <span id="recipe-badge" class="inline-block px-3 py-1 rounded-full bg-slateBlue-100 text-navy-900 text-xs font-bold mb-2">
+                Varian Ayam • 2 Porsi
+              </span>
+              <h2 id="recipe-title" class="font-serif text-2xl font-bold text-navy-900">Nusantara Lean Chicken Roll</h2>
+              <p id="recipe-macro-summary" class="text-xs text-slate-500 mt-1 font-medium">
+                Total Estimasi: 68g Protein
+              </p>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm uppercase tracking-wider text-navy-900 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-basket-shopping text-slateBlue-500"></i> Takaran Bahan Lokal
+              </h3>
+              <ul id="ingredients-list" class="space-y-3 text-sm text-slate-700"></ul>
+            </div>
+            <div class="pt-4 border-t border-slate-100">
+              <button id="recipe-order-cta" onclick="addCurrentRecipeToCart()" class="w-full py-3.5 px-5 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-all shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Pesan Varian Ini Sekarang</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slateBlue-100 space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h3 class="font-serif text-2xl font-bold text-navy-900">Langkah Pembuatan (Step-by-Step)</h3>
+              <p class="text-sm text-slate-500 mt-1">Ikuti tahapan berikut agar kulit rice paper tetap lentur dan tidak robek.</p>
+            </div>
+            <ol id="steps-list" class="space-y-5"></ol>
+            <div class="p-5 rounded-2xl bg-champagne-100 border border-champagne-500/30 flex items-start gap-3.5">
+              <i class="fa-solid fa-lightbulb text-champagne-500 text-xl mt-0.5"></i>
+              <div class="text-sm text-navy-900">
+                <strong class="block font-bold mb-1">Tips Chef Roll & Sculpt (Anti-Enek):</strong>
+                <span id="chef-tip-text">Gunakan rempah jahe dan serai lokal agar aroma harum alami dan menggugah selera.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: PEMESANAN & KALKULATOR HARGA -->
+    <section id="page-order" class="page-section hidden">
+      <div class="bg-navy-900 text-white py-12 border-b border-navy-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold">Pesan Menu & Kalkulator Harga</h1>
+          <p class="text-slateBlue-100 text-sm sm:text-base mt-2">
+            Atur jumlah porsi dan hitung total harga serta asupan protein harianmu.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-6">
+            <h2 class="font-serif text-2xl font-bold text-navy-900">1. Pilih Menu & Jumlah Porsi</h2>
+
+            <div class="bg-white rounded-2xl p-5 border border-slateBlue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-slateBlue-100 text-navy-900 text-xs font-bold">34g Protein</span>
+                  <span class="text-xs text-slate-500">3 Gulung / Porsi</span>
+                </div>
+                <h3 class="font-bold text-lg text-navy-900">Nusantara Lean Chicken Roll</h3>
+                <p class="text-sm font-semibold text-slateBlue-500">Rp 28.000 / porsi</p>
+              </div>
+              <div class="flex items-center gap-3 self-end sm:self-center">
+                <button onclick="updateQty('chicken', -1)" class="w-10 h-10 rounded-xl bg-slateBlue-50 hover:bg-slateBlue-100 text-navy-900 font-bold flex items-center justify-center border border-slateBlue-100"><i class="fa-solid fa-minus text-xs"></i></button>
+                <span id="qty-chicken" class="w-8 text-center font-bold text-lg text-navy-900">0</span>
+                <button onclick="updateQty('chicken', 1)" class="w-10 h-10 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slateBlue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-champagne-100 text-navy-950 text-xs font-bold">38g Protein</span>
+                  <span class="text-xs text-slate-500">3 Gulung / Porsi</span>
+                </div>
+                <h3 class="font-bold text-lg text-navy-900">Spiced Lean Beef Roll</h3>
+                <p class="text-sm font-semibold text-slateBlue-500">Rp 35.000 / porsi</p>
+              </div>
+              <div class="flex items-center gap-3 self-end sm:self-center">
+                <button onclick="updateQty('beef', -1)" class="w-10 h-10 rounded-xl bg-slateBlue-50 hover:bg-slateBlue-100 text-navy-900 font-bold flex items-center justify-center border border-slateBlue-100"><i class="fa-solid fa-minus text-xs"></i></button>
+                <span id="qty-beef" class="w-8 text-center font-bold text-lg text-navy-900">0</span>
+                <button onclick="updateQty('beef', 1)" class="w-10 h-10 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></button>
+              </div>
+            </div>
+
+            <form id="checkout-form" onsubmit="processCheckout(event)" class="bg-white rounded-2xl p-6 border border-slateBlue-100 shadow-sm space-y-4">
+              <h2 class="font-serif text-xl font-bold text-navy-900">2. Detail Pemesan</h2>
+              <div>
+                <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Pemesan *</label>
+                <input type="text" id="customer-name" required placeholder="Contoh: Naya" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-900 outline-none text-sm">
+              </div>
+              <div>
+                <label for="order-method" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Metode Pengambilan *</label>
+                <select id="order-method" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-900 outline-none text-sm bg-white">
+                  <option value="Pickup di Kitchen (Gratis)">Pickup di Kitchen (Gratis)</option>
+                  <option value="Kurir Instan (+Rp 10.000)">Kurir Instan (+Rp 10.000)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-4 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Konfirmasi Pesanan</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl sticky top-28 space-y-6">
+              <div class="border-b border-white/15 pb-4">
+                <h2 class="font-serif text-2xl font-bold">Ringkasan Pesanan</h2>
+                <p class="text-xs text-slateBlue-400 mt-1">Rincian harga & total protein</p>
+              </div>
+              <div id="summary-items" class="space-y-3 text-sm">
+                <p class="text-slateBlue-400 italic">Belum ada menu dipilih.</p>
+              </div>
+              <div class="border-t border-white/15 pt-4 space-y-2 text-sm">
+                <div class="flex justify-between text-slateBlue-100">
+                  <span>Total Protein</span>
+                  <span id="summary-protein" class="font-bold text-champagne-500">0 gram</span>
+                </div>
+                <div class="flex justify-between text-slateBlue-100">
+                  <span>Subtotal</span>
+                  <span id="summary-subtotal">Rp 0</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold text-white pt-2 border-t border-white/10">
+                  <span>Total Bayar</span>
+                  <span id="summary-total">Rp 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BAGIAN AKHIR: INSTAGRAM CTA (@nrrliy) -->
+  <section class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border-t border-navy-700">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-6">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white text-2xl shadow-lg mx-auto">
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+      <div class="max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-champagne-500">Join The Exclusive Community</span>
+        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-snug text-white">
+          “If you DM me you’ll be joining my channel and get more menu’s ahead, and another big fam waiting your presences”
+        </h2>
+        <p class="text-slateBlue-100 text-sm sm:text-base">
+          Terhubung langsung di Instagram untuk bocoran resep mingguan dan update menu terbaru!
+        </p>
+      </div>
+      <div class="pt-2">
+        <a href="https://www.instagram.com/nrrliy?jplx=a2F3YjI4bjQya25m&utm_source=qr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-white text-navy-950 font-bold text-base hover:bg-slateBlue-100 hover:scale-105 transition-all shadow-2xl focus:outline-none focus:ring-4 focus:ring-slateBlue-400">
+          <i class="fa-brands fa-instagram text-xl text-pink-600"></i>
+          <span>DM & Gabung Channel di @nrrliy</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slateBlue-400 py-8 border-t border-white/10 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-white text-sm">Roll & Sculpt</span>
+        <span>• Chic Indonesian High-Protein Spring Roll</span>
+      </div>
+      <p>&copy; 2026 Roll & Sculpt Nusantara Kitchen. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Kustom -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slateBlue-100 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+          <h3 id="modal-title" class="font-serif text-xl font-bold text-navy-900">Notifikasi</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500">Roll & Sculpt System</p>
+        </div>
+      </div>
+      <div id="modal-body" class="text-sm text-slate-700 leading-relaxed bg-slateBlue-50 p-4 rounded-2xl border border-slateBlue-100"></div>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-colors">
+          Tutup & Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Logika Web -->
+  <script>
+    const menuData = {
+      chicken: {
+        name: "Nusantara Lean Chicken Roll",
+        price: 28000,
+        proteinPerPortion: 34,
+        rollsPerPortion: 3,
+        tip: "Rebus dada ayam dengan serai, jahe, dan daun salam agar harum alami tanpa minyak berlebih.",
+        baseIngredientsPerPortion: [
+          { item: "Dada ayam fillet rebus suwir", amount: 110, unit: "gram" },
+          { item: "Kulit rice paper", amount: 3, unit: "lembar" },
+          { item: "Wortel lokal iris tipis", amount: 35, unit: "gram" },
+          { item: "Timun jepang", amount: 35, unit: "gram" },
+          { item: "Selada hijau", amount: 3, unit: "lembar" },
+          { item: "Saus cocol kacang limau", amount: 2, unit: "sdm" }
+        ],
+        steps: [
+          "Rebus dada ayam fillet bersama serai dan jahe hingga matang, lalu suwir memanjang.",
+          "Basahi rice paper dengan air matang hangat selama 3–5 detik hingga lentur di atas talenan.",
+          "Tata selada, suwiran ayam, wortel, dan timun di atas rice paper.",
+          "Gulung rapat dan rapi, potong menjadi dua bagian, sajikan bersama saus kacang limau."
+        ]
+      },
+      beef: {
+        name: "Spiced Lean Beef Roll",
+        price: 35000,
+        proteinPerPortion: 38,
+        rollsPerPortion: 3,
+        tip: "Tumis daging sapi cincang rendah lemak dengan cepat menggunakan api besar dan taburan lada hitam.",
+        baseIngredientsPerPortion: [
+          { item: "Daging sapi cincang (95% lean)", amount: 115, unit: "gram" },
+          { item: "Kulit rice paper", amount: 3, unit: "lembar" },
+          { item: "Paprika merah", amount: 25, unit: "gram" },
+          { item: "Daun kemangi & ketumbar segar", amount: 15, unit: "gram" },
+          { item: "Selada", amount: 2, unit: "lembar" },
+          { item: "Saus cabai wijen", amount: 2, unit: "sdm" }
+        ],
+        steps: [
+          "Tumis cepat daging sapi cincang dengan bawang putih dan lada hitam hingga harum.",
+          "Basahi rice paper hingga lentur, letakkan daun kemangi dan selada.",
+          "Tambahkan tumisan daging sapi rempah di atasnya.",
+          "Gulung dengan rapat dan sajikan hangat bersama saus cabai wijen."
+        ]
+      }
+    };
+
+    let currentRecipeKey = 'chicken';
+    let currentPortion = 2;
+    let cart = { chicken: 0, beef: 0 };
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.add('hidden');
+        sec.classList.remove('block');
+      });
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('block');
+      }
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-navy-800', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slateBlue-100');
+      });
+      const activeBtn = document.getElementById(`nav-${pageId}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-navy-800', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slateBlue-100');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function openRecipeDetail(menuKey) {
+      currentRecipeKey = menuKey;
+      currentPortion = 2;
+      renderRecipe();
+      navigateTo('recipe');
+    }
+
+    function setRecipeMenu(menuKey) {
+      currentRecipeKey = menuKey;
+      renderRecipe();
+    }
+
+    function setPortion(portionCount) {
+      currentPortion = portionCount;
+      renderRecipe();
+    }
+
+    function renderRecipe() {
+      const data = menuData[currentRecipeKey];
+      const tabChicken = document.getElementById('tab-chicken');
+      const tabBeef = document.getElementById('tab-beef');
+      
+      if (currentRecipeKey === 'chicken') {
+        tabChicken.className = "flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold bg-navy-900 text-white shadow";
+        tabBeef.className = "flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:bg-white";
+      } else {
+        tabBeef.className = "flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold bg-navy-900 text-white shadow";
+        tabChicken.className = "flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:bg-white";
+      }
+
+      [2, 3, 4].forEach(num => {
+        const btn = document.getElementById(`portion-btn-${num}`);
+        if (num === currentPortion) {
+          btn.className = "portion-btn flex-1 sm:w-24 py-2.5 px-4 rounded-xl font-bold text-sm border-2 border-navy-900 bg-navy-900 text-white shadow-sm";
+        } else {
+          btn.className = "portion-btn flex-1 sm:w-24 py-2.5 px-4 rounded-xl font-bold text-sm border-2 border-slateBlue-100 bg-white text-navy-900";
+        }
+      });
+
+      const totalRolls = data.rollsPerPortion * currentPortion;
+      const totalProtein = data.proteinPerPortion * currentPortion;
+
+      document.getElementById('recipe-badge').textContent = `${currentRecipeKey === 'chicken' ? 'Varian Ayam' : 'Varian Sapi'} • ${currentPortion} Porsi (${totalRolls} Gulung)`;
+      document.getElementById('recipe-title').textContent = data.name;
+      document.getElementById('recipe-macro-summary').textContent = `Total Nutrisi: ${totalProtein}g Protein untuk ${currentPortion} porsi`;
+      document.getElementById('chef-tip-text').textContent = data.tip;
+
+      document.getElementById('ingredients-list').innerHTML = data.baseIngredientsPerPortion.map(ing => `
+        <li class="flex items-start justify-between gap-3 pb-2.5 border-b border-slate-100">
+          <span class="text-slate-700">${ing.item}</span>
+          <span class="font-bold text-navy-900 bg-slateBlue-50 px-2.5 py-0.5 rounded-lg shrink-0">
+            ${(ing.amount * currentPortion).toFixed(1)} ${ing.unit}
+          </span>
+        </li>
+      `).join('');
+
+      document.getElementById('steps-list').innerHTML = data.steps.map((step, index) => `
+        <li class="flex items-start gap-4">
+          <div class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+            ${index + 1}
+          </div>
+          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${step}</p>
+        </li>
+      `).join('');
+    }
+
+    function formatRupiah(angka) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
+    }
+
+    function addToCart(menuKey) {
+      cart[menuKey] += 1;
+      updateCartUI();
+      showModal("Keranjang Diperbarui", "Menu Ditambahkan", `1 porsi ${menuData[menuKey].name} berhasil ditambahkan.`);
+    }
+
+    function addCurrentRecipeToCart() {
+      cart[currentRecipeKey] += currentPortion;
+      updateCartUI();
+      navigateTo('order');
+    }
+
+    function updateQty(menuKey, delta) {
+      cart[menuKey] = Math.max(0, cart[menuKey] + delta);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.chicken + cart.beef;
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-badge-mobile').textContent = totalItems;
+
+      document.getElementById('qty-chicken').textContent = cart.chicken;
+      document.getElementById('qty-beef').textContent = cart.beef;
+
+      const summaryItemsEl = document.getElementById('summary-items');
+      let html = '';
+      let subtotal = 0;
+      let totalProtein = 0;
+
+      if (cart.chicken > 0) {
+        subtotal += cart.chicken * menuData.chicken.price;
+        totalProtein += cart.chicken * menuData.chicken.proteinPerPortion;
+        html += `<div class="flex justify-between bg-navy-800 p-3 rounded-xl"><div><p class="font-bold text-white">Chicken Roll</p><p class="text-xs text-slateBlue-400">${cart.chicken} porsi</p></div><span class="font-bold text-white">${formatRupiah(cart.chicken * menuData.chicken.price)}</span></div>`;
+      }
+      if (cart.beef > 0) {
+        subtotal += cart.beef * menuData.beef.price;
+        totalProtein += cart.beef * menuData.beef.proteinPerPortion;
+        html += `<div class="flex justify-between bg-navy-800 p-3 rounded-xl"><div><p class="font-bold text-white">Beef Roll</p><p class="text-xs text-slateBlue-400">${cart.beef} porsi</p></div><span class="font-bold text-white">${formatRupiah(cart.beef * menuData.beef.price)}</span></div>`;
+      }
+      if (totalItems === 0) {
+        html = `<p class="text-slateBlue-400 italic">Belum ada menu dipilih.</p>`;
+      }
+
+      summaryItemsEl.innerHTML = html;
+      document.getElementById('summary-protein').textContent = `${totalProtein} gram`;
+      document.getElementById('summary-subtotal').textContent = formatRupiah(subtotal);
+      
+      const method = document.getElementById('order-method').value;
+      const shipping = (totalItems > 0 && method.includes('10.000')) ? 10000 : 0;
+      document.getElementById('summary-total').textContent = formatRupiah(subtotal + shipping);
+    }
+
+    document.getElementById('order-method').addEventListener('change', updateCartUI);
+
+    function processCheckout(e) {
+      e.preventDefault();
+      if (cart.chicken + cart.beef === 0) {
+        showModal("Keranjang Kosong", "Peringatan", "Pilih minimal 1 porsi sebelum konfirmasi.");
+        return;
+      }
+      const name = document.getElementById('customer-name').value;
+      showModal("Pesanan Berhasil!", `Terima kasih, ${name}`, "Pesanan lean spring roll kamu sedang disiapkan segar di dapur!");
+      cart = { chicken: 0, beef: 0 };
+      document.getElementById('checkout-form').reset();
+      updateCartUI();
+    }
+
+    function showModal(title, subtitle, body) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-subtitle').textContent = subtitle;
+      document.getElementById('modal-body').innerHTML = body;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRecipe();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
